@@ -13,6 +13,15 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Phones / app: dozens of cards fading in at once stalls scrolling; keep each card's
+   paint isolated so one card changing never repaints the whole grid */
+@media (hover: none), (max-width: 900px) {
+  .card {
+    animation: none;
+    contain: layout paint;
+  }
+}
+
 .card:hover {
   border-color: rgba(200, 169, 110, 0.45);
   transform: translateY(-3px);

@@ -69,14 +69,6 @@ export default function MobileNav({ active, onSelect }) {
 
   return (
     <nav className={styles.wrap} aria-label="Main">
-      <svg className={styles.defs} aria-hidden="true" focusable="false">
-        <filter id="dw-nav-glass" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="3" result="noise" />
-          <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
-          <feDisplacementMap in="SourceGraphic" in2="soft" scale="18" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-
       <div className={styles.bar} ref={barRef}>
         {blob && (
           <span

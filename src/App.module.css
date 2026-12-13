@@ -177,6 +177,17 @@
   -webkit-backdrop-filter: blur(18px);
 }
 
+/* Phones / app: the blur is switched off (index.css), so use near-solid fills */
+@media (hover: none), (max-width: 900px) {
+  .header {
+    background: rgba(8, 8, 8, 0.96);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+  .tabs {
+    background: rgba(28, 28, 30, 0.95);
+  }
+}
+
 .footerText {
   font-size: 12px;
 

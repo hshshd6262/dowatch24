@@ -199,6 +199,22 @@ button {
     font-size: 14px;
   }
 }
+
+/* ---- Phone / tablet / app performance ----
+   backdrop-filter blur (and the SVG "liquid glass" lens) is re-rendered by the GPU
+   on every scroll frame, which is what made mobile janky. On touch screens we turn
+   it off everywhere; components give those surfaces a solid dark fill instead. */
+@media (hover: none), (max-width: 900px) {
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
 /* iPhone Home Screen app: the page runs under the status bar / notch, so push the header below it */
 html.dw-ios-app header {
   box-sizing: content-box;
