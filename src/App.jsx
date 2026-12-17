@@ -24,7 +24,22 @@ function setTitleUrl(type, item, episode) {
   if (window.location.pathname !== path) {
     window.history.replaceState(null, '', path + window.location.search)
   }
+  setNoIndex(path !== '/')
 }
+
+// Only the homepage belongs in Google; movie and TV pages say "noindex"
+function setNoIndex(on) {
+  let tag = document.querySelector('meta[name="robots"]')
+  if (on && !tag) {
+    tag = document.createElement('meta')
+    tag.name = 'robots'
+    tag.content = 'noindex, nofollow'
+    document.head.appendChild(tag)
+  } else if (!on && tag) {
+    tag.remove()
+  }
+}
+if (TITLE_PATH.test(window.location.pathname)) setNoIndex(true)
 
 function clearMovieSession() {
   ['search_query', 'mv_player', 'mv_details'].forEach(k => sessionStorage.removeItem(k))

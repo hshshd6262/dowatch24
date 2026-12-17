@@ -5,7 +5,9 @@
 import { DATABASE_URL, getAccessToken } from '../../server/google.js'
 import { nepalDay } from './opens.js'
 
-export const EVENTS = ['shown', 'tap', 'allowed', 'denied', 'closed', 'later', 'saved', 'failed']
+// 'opened' = someone tapped a notification we sent (counted by firebase-messaging-sw.js).
+// Firebase's own "Opens" number stays at 0 for website/app-in-browser notifications.
+export const EVENTS = ['shown', 'tap', 'allowed', 'denied', 'closed', 'later', 'saved', 'failed', 'opened']
 const PLATFORMS = ['android', 'ios', 'desktop', 'web']
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {

@@ -52,6 +52,16 @@ self.addEventListener('notificationclick', event => {
   try { url = new URL(raw, self.location.origin) } catch { url = new URL('/', self.location.origin) }
   if (url.origin !== self.location.origin) url = new URL('/', self.location.origin)
 
+  // Count the tap ourselves: Firebase's "Opens" report can't see taps on web notifications.
+  const ua = self.navigator.userAgent || ''
+  const platform = /android/i.test(ua) ? 'android' : /iphone|ipad|ipod/i.test(ua) ? 'ios' : 'desktop'
+  event.waitUntil(fetch('/api/notify-event', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event: 'opened', platform }),
+    keepalive: true,
+  }).catch(() => {}))
+
   event.waitUntil((async () => {
     const open = await clients.matchAll({ type: 'window', includeUncontrolled: true })
     const tab = open.find(c => new URL(c.url).origin === self.location.origin)

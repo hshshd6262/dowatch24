@@ -298,6 +298,10 @@ ${tile(fmt(pushTotal), 'phones signed up', `${fmt(pushAll)} all time`, { hero: t
 ${Object.entries(PUSH_PLATFORMS).map(([p, name]) => tile(fmt(push[p]), name)).join('')}
 ${notOnList ? tile(fmt(notOnList), 'waiting to join campaign list', 'Google refused once; retried automatically each day') : ''}
 </div>
+<h2>Notifications you sent</h2><div class="tiles">
+${tile(fmt(P.steps.opened || 0), 'taps on notifications', 'people who tapped a notification and opened the site/app', { hero: true })}
+</div>
+<p class="note">Firebase’s “Opens” number stays at 0 for website and app notifications: Firebase can’t see those taps. Use this count instead (counted from this update on).</p>
 <h2>Status of people opening the app</h2>
 ${P.total ? `<div class="tiles">${Object.entries(PERM_LABELS).map(([s, [name, hint]]) => tile(pct(P.perm[s], P.total), name, `${fmt(P.perm[s])} · ${hint}`, { hero: s === 'granted' })).join('')}</div>` : empty('No data yet for this period.')}
 <h2>The notification card, step by step</h2>

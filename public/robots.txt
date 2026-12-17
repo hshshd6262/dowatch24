@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /$
+Disallow: /movie/
+Disallow: /tv/
+Disallow: /api/
+Disallow: /stats
+Disallow: /download/

@@ -3,3 +3,10 @@
   Content-Type: application/vnd.android.package-archive
   Content-Disposition: attachment; filename="Dowatch24.apk"
   Cache-Control: no-cache
+
+# Only the homepage should be in Google: every movie and TV page says "noindex"
+/movie/*
+  X-Robots-Tag: noindex, nofollow
+
+/tv/*
+  X-Robots-Tag: noindex, nofollow
